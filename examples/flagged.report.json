@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "paths": 5,
+    "violations": 3
+  },
+  "details": {
+    "violations": [
+      {
+        "path": "Src/other.py",
+        "reason": "directory_alias",
+        "component": null,
+        "other": "src"
+      },
+      {
+        "path": "NUL.txt",
+        "reason": "windows_reserved",
+        "component": "NUL.txt",
+        "other": null
+      },
+      {
+        "path": "readme.md",
+        "reason": "case_or_unicode_collision",
+        "component": null,
+        "other": "README.md"
+      }
+    ]
+  }
+}

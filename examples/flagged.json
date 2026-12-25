@@ -1,0 +1,9 @@
+{
+  "paths": [
+    "src/main.py",
+    "Src/other.py",
+    "NUL.txt",
+    "README.md",
+    "readme.md"
+  ]
+}
