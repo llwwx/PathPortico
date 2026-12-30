@@ -1,26 +1,29 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="PathPortico · Windows 保留名称、大小写/Unicode 文件与目录冲突、长度检查" width="100%">
-
-**复制前检查 Git 路径在目标 Windows 目录下能否放得下。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/PathPortico/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="PathPortico · 根目录还给文件名留了多少空间？" width="100%">
+
+**迁移到 Windows 前，核对 Git 路径清单中的检出长度、保留名称和冲突。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-</div>
-
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 相对路径可能合规，拼上目标目录却超长。`D:/release/` 占 11 个 UTF-16 单元，若上限为 21，文件路径只剩 10 个单元。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python pathportico.py examples/checkout.json --json
 ```
 
 [输入](examples/checkout.json) → [完整报告](examples/checkout.report.json)，`REVIEW`，退出码 `1`。
+
+<img src="assets/concept.zh-CN.svg" alt="检出根目录占 11 个 UTF-16 单元，lib/site.py 再占 11 个，比配置上限 21 多 1 个。" width="100%">
+
+> 先缩短检出根目录，再核对其他违规项。补充平面中的一个字符占用两个 UTF-16 单元。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 输入
 
@@ -34,6 +37,8 @@ python pathportico.py examples/checkout.json --json
 {"paths":2,"violations":1,"root_utf16_units":11}
 ```
 
+</details>
+
 ## 检查实际 Git 索引
 
 在仓库根目录的 Bash 下运行 `git ls-files -z > tracked.bin`。将 `{"paths_file":"tracked.bin","checkout_root":"D:/release"}` 保存为同目录的 `check.json`，安装后运行 `pathportico check.json --json`。重定向应保留原始字节。清单须位于 JSON 目录内，使用 UTF-8 编码，每条路径以 NUL 结尾，文件最多 8,000,000 字节。`paths` 和 `paths_file` 二选一。
@@ -46,7 +51,9 @@ python pathportico.py examples/checkout.json --json
 - 保留设备名阻碍检出。
 - 不同 Unicode 表达映射到同一名称。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · violations" width="100%">
+## 工作原理
+
+按 POSIX 相对路径解析文件名。核对 Windows 禁用字符、设备名、末尾空格或句点、每段和整条路径的长度。再用 Unicode NFC 规范化和大小写折叠查找重名及文件与目录的前缀冲突。
 
 ## 快速开始
 
@@ -64,11 +71,7 @@ pathportico examples/clean.json --json
 pathportico examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="PathPortico 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按 POSIX 相对路径解析文件名。核对 Windows 禁用字符、设备名、末尾空格或句点、每段和整条路径的长度。再用 Unicode NFC 规范化和大小写折叠查找重名及文件与目录的前缀冲突。
+<img src="assets/demo.zh-CN.svg" alt="PathPortico 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -149,6 +152,8 @@ pathportico [-h] [--version] [--json] input
 保守的路径兼容性检查参考了 [Microsoft 的文件命名规则](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)。路径预算由使用者配置，不同文件系统的实际限制可能不同。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

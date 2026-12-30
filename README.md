@@ -1,26 +1,29 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="PathPortico · Find Windows device names and case-normalization collisions in file inventories." width="100%">
-
-**Check whether tracked paths will fit a Windows checkout before copying files.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/PathPortico/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="PathPortico · How much room does the root leave?" width="100%">
+
+**Check a Git path list for checkout length, reserved names and collisions before moving it to Windows.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-</div>
-
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 A relative path can fit while its destination is too long. Adding `D:/release/` costs 11 UTF-16 units, leaving 10 for each tracked path under a 21-unit policy.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python pathportico.py examples/checkout.json --json
 ```
 
 [Input](examples/checkout.json) → [Full report](examples/checkout.report.json) · `REVIEW` · exit `1`.
+
+<img src="assets/concept.svg" alt="The checkout root costs 11 UTF-16 units. lib/site.py needs 11 more, one above the configured limit of 21." width="100%">
+
+> Try a shorter checkout root, then inspect the remaining violations. A supplementary Unicode character counts as two UTF-16 units.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Input
 
@@ -34,6 +37,8 @@ Reported `summary`
 {"paths":2,"violations":1,"root_utf16_units":11}
 ```
 
+</details>
+
 ## Check a real Git index
 
 Run `git ls-files -z > tracked.bin` in Bash from the repository root. Save `{"paths_file":"tracked.bin","checkout_root":"D:/release"}` as `check.json` alongside it, then run `pathportico check.json --json` after installation. Use byte-preserving redirection. The inventory must be UTF-8, NUL terminated, at most 8,000,000 bytes, and inside the JSON directory. Supply exactly one of `paths` and `paths_file`.
@@ -46,7 +51,9 @@ The checker counts one separator after the root. It only measures this prefix an
 - A reserved device name blocks checkout.
 - Unicode aliases collide.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · violations" width="100%">
+## How it works
+
+Validate POSIX-style relative file paths, Windows invalid characters/device names/trailing spaces, UTF-8 component length, UTF-16 path budget, Unicode NFC/casefold collision and file-versus-directory prefix conflicts.
 
 ## Quick start
 
@@ -64,11 +71,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 pathportico examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="PathPortico terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Validate POSIX-style relative file paths, Windows invalid characters/device names/trailing spaces, UTF-8 component length, UTF-16 path budget, Unicode NFC/casefold collision and file-versus-directory prefix conflicts.
+<img src="assets/demo.svg" alt="PathPortico terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -149,6 +152,8 @@ Conservative portability policy, not exact target filesystem emulation. Casefold
 The conservative portability policy builds on [Microsoft’s filename rules](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file). The path budget is user-configurable and not a claim of one universal filesystem limit.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

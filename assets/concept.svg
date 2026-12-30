@@ -1,31 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>PathPortico · Case folding merges distinct names.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">Case folding merges distinct names.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="449" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="203" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">paths</text>
-<text x="449" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="52" y="277" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="277" width="237.6" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="910" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="203" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="203" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">paths</text>
-<text x="910" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">5</text>
-<rect x="513" y="277" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="277" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">How much room does the root leave?</title>
+<desc id="desc">The checkout root costs 11 UTF-16 units. lib/site.py needs 11 more, one above the configured limit of 21.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#182640" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#f7e8bd" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >One extra unit changes the verdict</text>
+<text x="1156.0" y="54.0" fill="#c1b99f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >UTF-16   /   21</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#474f5a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="46.0" y="131.0" fill="#c1b99f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >RELATIVE PATH</text>
+<text x="293.0" y="131.0" fill="#74d2be" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >D:/release/    × 11</text>
+<text x="678.0" y="131.0" fill="#e7ba69" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >Path budget   10</text>
+<text x="45.0" y="198.0" fill="#f7e8bd" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="670" text-anchor="start" letter-spacing="0" xml:space="preserve" >lib/site.py</text>
+<rect x="293.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="328.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="363.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="398.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="433.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="468.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="503.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="538.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="573.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="608.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="643.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="678.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="713.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="748.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="783.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="818.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="853.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="888.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="923.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="958.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="993.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="1028.00" y="166.00" width="31.00" height="45.00" rx="3" fill="#ff986e" stroke="none" stroke-width="1" />
+<text x="1152.0" y="198.0" fill="#ff986e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="660" text-anchor="end" letter-spacing="0" xml:space="preserve" >22 / 21</text>
+<text x="45.0" y="278.0" fill="#f7e8bd" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="670" text-anchor="start" letter-spacing="0" xml:space="preserve" >docs/🍵.md</text>
+<rect x="293.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="328.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="363.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="398.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="433.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="468.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="503.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="538.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="573.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="608.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="643.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#74d2be" stroke="none" stroke-width="1" />
+<rect x="678.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="713.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="748.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="783.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="818.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="853.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="888.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="923.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="958.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="993.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#e7ba69" stroke="none" stroke-width="1" />
+<rect x="1028.00" y="246.00" width="31.00" height="45.00" rx="3" fill="#474f5a" stroke="none" stroke-width="1" />
+<text x="1152.0" y="278.0" fill="#74d2be" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="660" text-anchor="end" letter-spacing="0" xml:space="preserve" >21 / 21</text>
+<path d="M1026.00 149.00 L1026.00 304.00" fill="none" stroke="#f7e8bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1028.0" y="337.0" fill="#f7e8bd" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="17.00" font-weight="550" text-anchor="middle" letter-spacing="0" xml:space="preserve" >limit</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#f7e8bd" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#182640" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >Root and name both count.</text>
+<text x="1154.0" y="413.0" fill="#182640" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >over_by   1</text>
 </svg>
