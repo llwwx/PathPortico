@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "paths": 2,
+    "violations": 1,
+    "root_utf16_units": 11
+  },
+  "details": {
+    "violations": [
+      {
+        "path": "lib/site.py",
+        "reason": "path_length",
+        "component": null,
+        "other": null,
+        "utf16_units": 22,
+        "over_by": 1
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="PathPortico · Find Windows device names and case-normalization collisions in file inventories." width="100%">
 
-**Find Windows device names and case-normalization collisions in file inventories.**
+**Check whether tracked paths will fit a Windows checkout before copying files.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+A relative path can fit while its destination is too long. Adding `D:/release/` costs 11 UTF-16 units, leaving 10 for each tracked path under a 21-unit policy.
+
+```bash
+python pathportico.py examples/checkout.json --json
+```
+
+[Input](examples/checkout.json) → [Full report](examples/checkout.report.json) · `REVIEW` · exit `1`.
+
+Input
+
+```json
+{"paths":["lib/site.py","docs/🍵.md"],"checkout_root":"D:/release","max_utf16_path":21}
+```
+
+Reported `summary`
+
+```json
+{"paths":2,"violations":1,"root_utf16_units":11}
+```
+
+## Check a real Git index
+
+Run `git ls-files -z > tracked.bin` in Bash from the repository root. Save `{"paths_file":"tracked.bin","checkout_root":"D:/release"}` as `check.json` alongside it, then run `pathportico check.json --json` after installation. Use byte-preserving redirection. The inventory must be UTF-8, NUL terminated, at most 8,000,000 bytes, and inside the JSON directory. Supply exactly one of `paths` and `paths_file`.
+
+The checker counts one separator after the root. It only measures this prefix and never opens it. In the example `lib/site.py` exceeds the limit by one, while the emoji in `docs/🍵.md` consumes two units and the path fits exactly. `over_by` reports how much shorter an overlong destination needs to be.
 
 ## Why PathPortico?
 
@@ -81,7 +109,7 @@ pathportico examples/clean.json --json > report.json
 
 ## Input and output
 
-paths list strings; max_utf16_path optional default 240; max_utf8_component default 255. No filesystem changes.
+paths list strings; max_utf16_path optional default 240; max_utf8_component default 255. To read a Git inventory, replace `paths` with `paths_file`. Input files are read only.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 

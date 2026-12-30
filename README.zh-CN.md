@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="PathPortico · Windows 保留名称、大小写/Unicode 文件与目录冲突、长度检查" width="100%">
 
-**Windows 保留名称、大小写/Unicode 文件与目录冲突、长度检查**
+**复制前检查 Git 路径在目标 Windows 目录下能否放得下。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+相对路径可能合规，拼上目标目录却超长。`D:/release/` 占 11 个 UTF-16 单元，若上限为 21，文件路径只剩 10 个单元。
+
+```bash
+python pathportico.py examples/checkout.json --json
+```
+
+[输入](examples/checkout.json) → [完整报告](examples/checkout.report.json)，`REVIEW`，退出码 `1`。
+
+输入
+
+```json
+{"paths":["lib/site.py","docs/🍵.md"],"checkout_root":"D:/release","max_utf16_path":21}
+```
+
+报告中的 `summary`
+
+```json
+{"paths":2,"violations":1,"root_utf16_units":11}
+```
+
+## 检查实际 Git 索引
+
+在仓库根目录的 Bash 下运行 `git ls-files -z > tracked.bin`。将 `{"paths_file":"tracked.bin","checkout_root":"D:/release"}` 保存为同目录的 `check.json`，安装后运行 `pathportico check.json --json`。重定向应保留原始字节。清单须位于 JSON 目录内，使用 UTF-8 编码，每条路径以 NUL 结尾，文件最多 8,000,000 字节。`paths` 和 `paths_file` 二选一。
+
+根目录末尾统一计一个分隔符。工具只测量这个前缀，不访问目标目录。示例中 `lib/site.py` 超出 1 个单元，`docs/🍵.md` 中的表情占 2 个单元，整条路径正好达标。`over_by` 表示至少要缩短多少个单元。
 
 ## 为什么用 PathPortico
 

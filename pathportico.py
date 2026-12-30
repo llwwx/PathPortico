@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Find Windows device names and case-normalization collisions in file inventories."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -51,10 +58,44 @@ PROJECT = "PathPortico"
 TAGLINE = "Find Windows device names and case-normalization collisions in file inventories."
 
 
+def _inventory(data, base_dir):
+    """Load an unquoted UTF-8, NUL-terminated inventory such as git ls-files -z."""
+    if "paths_file" not in data:
+        return data["paths"]
+    if "paths" in data:
+        raise ValueError("choose paths or paths_file, not both")
+    filename = data["paths_file"]
+    if (
+        not isinstance(filename, str)
+        or any(c in filename for c in ("\\", ":", "\0"))
+        or any(p in ("", ".", "..") for p in filename.split("/"))
+    ):
+        raise ValueError("paths_file must be a relative path")
+    root = base_dir.resolve()
+    source = (root / filename).resolve()
+    if not source.is_relative_to(root) or not source.is_file():
+        raise ValueError("paths_file must be a file inside the input directory")
+    with source.open("rb") as stream:
+        raw = stream.read(8_000_001)
+    if len(raw) > 8_000_000 or not raw.endswith(b"\0"):
+        raise ValueError("expected NUL-terminated paths_file up to 8000000 bytes")
+    return raw[:-1].decode("utf8").split("\0")
+
+
+def _utf16(text):
+    return len(text.encode("utf-16-le")) // 2
+
+
 def analyze(data, base_dir):
     import unicodedata
 
-    rr = data["paths"]
+    rr = _inventory(data, base_dir)
+    root_units = 0
+    if "checkout_root" in data:
+        root = data["checkout_root"]
+        if not isinstance(root, str) or not root.strip() or "\0" in root:
+            raise ValueError("checkout_root must be a nonempty path")
+        root_units = _utf16(root.rstrip("/\\")) + 1
     limit = integer(data.get("max_utf16_path", 240), 1, 32767)
     component = integer(data.get("max_utf8_component", 255), 1, 1024)
     if not isinstance(rr, list) or not rr or any(not isinstance(x, str) or not x for x in rr):
@@ -77,12 +118,15 @@ def analyze(data, base_dir):
         def issue(reason, part=None, other=None, p=p):
             issues.append({"path": p, "reason": reason, "component": part, "other": other})
 
-        if len(p.encode("utf-16-le")) // 2 > limit:
+        length = root_units + _utf16(p)
+        if length > limit:
             issue("path_length")
+            if root_units:
+                issues[-1].update(utf16_units=length, over_by=length - limit)
         for c in parts:
             if c in ("", ".", "..") or any(ord(x) < 32 or x in '<>:"|?*\\' for x in c):
                 issue("invalid_component", c)
-            if c.rstrip(" .") != c or c.split(".")[0].upper() in reserved:
+            if c.rstrip(" .") != c or c.split(".")[0].rstrip(" ").upper() in reserved:
                 issue("windows_reserved", c)
             if len(c.encode("utf8")) > component:
                 issue("component_length", c)
@@ -106,7 +150,10 @@ def analyze(data, base_dir):
                 "other": directories[k],
             }
         )
-    return report(not issues, {"paths": len(rr), "violations": len(issues)}, {"violations": issues})
+    summary = {"paths": len(rr), "violations": len(issues)}
+    if root_units:
+        summary["root_utf16_units"] = root_units
+    return report(not issues, summary, {"violations": issues})
 
 
 def main(argv=None):
@@ -120,12 +167,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
