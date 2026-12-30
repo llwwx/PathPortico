@@ -68,7 +68,7 @@ pathportico examples/flagged.json
 
 ## 工作原理
 
-paths 提供字符串路径。按大小写、Unicode 规范化、设备名和长度做保守检查。默认路径上限为 240 个 UTF-16 单元，单项上限为 255 个 UTF-8 字节。
+按 POSIX 相对路径解析文件名。核对 Windows 禁用字符、设备名、末尾空格或句点、每段和整条路径的长度。再用 Unicode NFC 规范化和大小写折叠查找重名及文件与目录的前缀冲突。
 
 ## 集成示例
 
@@ -109,7 +109,7 @@ pathportico examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+用 `paths` 提供非空相对文件路径数组，路径以 `/` 分隔。读取 Git 清单时改用 `paths_file`。`max_utf16_path` 默认是 240 个 UTF-16 编码单元，`max_utf8_component` 默认是每段 255 个 UTF-8 字节。输入文件只读。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -142,7 +142,11 @@ pathportico [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-不同文件系统实际规则可能不同。
+大小写折叠和 Unicode 规范化会把部分在目标文件系统上合法的路径识别为潜在冲突。这是一套保守的可移植性规则，不能精确模拟所有文件系统。
+
+## 参考规范
+
+保守的路径兼容性检查参考了 [Microsoft 的文件命名规则](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)。路径预算由使用者配置，不同文件系统的实际限制可能不同。
 
 ## 开发验证
 
